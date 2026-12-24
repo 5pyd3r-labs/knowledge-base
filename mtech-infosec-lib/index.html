@@ -1096,7 +1096,61 @@ footer {
 
   <!-- ── SEM 2 ELECTIVES ── -->
 
-  <div class="card" data-sem="sem2" data-type="elective picked">
+  <div class="card hidden" data-sem="sem2" data-type="elective" data-only="sem2">
+    <div class="card-accent accent-pick"></div>
+    <div class="card-meta">
+      <span class="card-sem">Semester 2 · Elective</span>
+      <span class="pill pill-pick">Elective</span>
+    </div>
+    <div class="subject">Human Computer Interaction</div>
+
+    <div class="section-label">Your pick</div>
+    <div class="pick-title">Designing the User Interface, 6th ed.</div>
+    <div class="pick-author">Shneiderman et al. · Pearson · 2016</div>
+    <div class="pick-why">The standard HCI text, with broad coverage of the syllabus: usability, design methods, evaluation and interaction styles. Use it as the main reference.</div>
+
+    <div class="official-list">
+      <div class="section-label">Official syllabus list</div>
+      <div class="official-book">
+        <span class="book-num">1</span>
+        <div class="book-info">
+          <div class="book-name is-pick">Designing the User Interface, 6th ed.</div>
+          <div class="book-by">Shneiderman, Plaisant, Cohen et al. · Pearson · 2016</div>
+        </div>
+        <span class="pick-badge">pick</span>
+      </div>
+      <div class="official-book">
+        <span class="book-num">2</span>
+        <div class="book-info">
+          <div class="book-name">Building Interactive Systems</div>
+          <div class="book-by">Dan R. Olsen Jr. · Cengage · 2010</div>
+        </div>
+      </div>
+      <div class="official-book">
+        <span class="book-num">3</span>
+        <div class="book-info">
+          <div class="book-name">Designing with the Mind in Mind, 3rd ed.</div>
+          <div class="book-by">Jeff Johnson · Morgan Kaufmann · 2020</div>
+        </div>
+      </div>
+      <div class="official-book">
+        <span class="book-num">4</span>
+        <div class="book-info">
+          <div class="book-name">Designing Interfaces, 3rd ed.</div>
+          <div class="book-by">Tidwell, Brewer, Valencia · O'Reilly · 2020</div>
+        </div>
+      </div>
+      <div class="official-book">
+        <span class="book-num">5</span>
+        <div class="book-info">
+          <div class="book-name">Designing the User Interface (Indian reprint)</div>
+          <div class="book-by">B. Shneiderman · Addison Wesley · 2000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-sem="sem2" data-hide="sem2" data-type="elective picked">
     <div class="card-accent accent-pick"></div>
     <div class="card-meta">
       <span class="card-sem">Semester 2 · Elective</span>
@@ -1260,7 +1314,11 @@ btns.forEach(btn => {
     btn.classList.add('active');
     const f = btn.dataset.filter;
     cards.forEach(card => {
-      if (f === 'all') {
+      if (card.dataset.only) {
+        card.classList.toggle('hidden', card.dataset.only !== f);
+      } else if (card.dataset.hide === f) {
+        card.classList.add('hidden');
+      } else if (f === 'all') {
         card.classList.remove('hidden');
       } else if (f === 'elective') {
         card.classList.toggle('hidden', !card.dataset.type.includes('elective'));
